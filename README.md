@@ -229,6 +229,7 @@ Step-by-step guides for common tasks.
 - [Field notes: llama.cpp build vs new models](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-llama-cpp-build-age.md) - A new model looped on an older build. What we checked and what we could not separate.
 - [Field notes: QLoRA on one 32 GB GPU](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-qlora-one-gpu.md) - Five failures from a 27B run on an RTX 5090, with the fix for each.
 - [Field notes: teaching a 7B model two books](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-books-into-weights.md) - What stuck, what was forgotten and which fix failed when we trained a 7B model on two books.
+- [Field notes: when a VRAM check says "fits" and is wrong](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-vram-check-lies.md) - A "CPU-only" vision model in llama.cpp still used the GPU, and summed free memory across two cards. What we check now.
 
 ---
 
