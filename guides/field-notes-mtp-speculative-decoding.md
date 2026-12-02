@@ -40,3 +40,5 @@ When we quantized our own model with `llama-quantize` to Q5_K_M, all four `blk.6
 ## Our current setup does not use it
 
 On the Qwen 3.8-based model we run now, MTP drafting is off. We did not see a worthwhile gain for our workload. The numbers above are for Qwen3.6 and do not carry over, so measure on your own model.
+
+**Update, December 2026:** with the head exported as a separate draft file, the same model went from 66 to 117 tokens/s with unchanged benchmark scores. See [MTP drafting, second look](field-notes-mtp-head-second-look.md).
