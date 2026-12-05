@@ -155,6 +155,7 @@ Chat with your local models through a proper interface.
 - [Open WebUI](https://github.com/open-webui/open-webui) - ChatGPT-like interface for Ollama and OpenAI-compatible APIs. RAG, web search, model switching built in. Active development.
 - [SillyTavern](https://github.com/SillyTavern/SillyTavern) - Chat interface with character cards, group chats, extensions. Popular in the creative/RP community.
 - [Text Generation WebUI](https://github.com/oobabooga/textgen) - Gradio UI with extensions. Supports many backends and model formats. Highly configurable.
+- [Wren](https://github.com/bunnyxoii/wren) - Free local AI companion and AI pet for Windows. Desktop app with avatar, voice, and memory. Runs GGUF models offline.
 
 ## Code Assistants
 
