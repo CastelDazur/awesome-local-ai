@@ -77,6 +77,7 @@ Make models smaller and faster without retraining.
 Train and adapt models on your own data locally.
 
 - [axolotl](https://github.com/axolotl-ai-cloud/axolotl) - Fine-tuning driven by YAML configs. Supports LoRA, QLoRA, DPO, RLHF. Handles multi-GPU setups.
+- [DistillStudio](https://github.com/cherubuffs-ops/DistillStudio) - One-click Windows app that LoRA-trains a small local model overnight. Needs an NVIDIA GPU.
 - [LLaMA-Factory](https://github.com/hiyouga/LlamaFactory) - Web UI for fine-tuning 100+ models. No coding needed. Supports LoRA, QLoRA, full fine-tuning.
 - [PEFT](https://github.com/huggingface/peft) - Parameter-Efficient Fine-Tuning from Hugging Face. LoRA, prefix tuning, adapters.
 - [qlora-single-gpu-playbook](https://github.com/CastelDazur/qlora-single-gpu-playbook) - Guards for QLoRA on one GPU: VRAM gating, resume without the resume_from_checkpoint hang, checkpoint repair after a crash.
