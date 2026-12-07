@@ -203,7 +203,8 @@ Generate, edit, and analyze images and video locally.
 Interact with documents without data leaving your machine.
 
 - [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) - All-in-one AI desktop app with local RAG and agent support. Connects to Ollama.
-- [light-ocr](https://github.com/arcships/light-ocr) - Offline OCR library and CLI for Node.js and C++. PP-OCRv6 via ONNX Runtime; no Python runtime.
+
+- [Knovum](https://github.com/madebyzan/knovum) - Desktop knowledge workspace. Notes, PDFs and recordings stay on-device, with local transcription, OCR and cited answers.- [light-ocr](https://github.com/arcships/light-ocr) - Offline OCR library and CLI for Node.js and C++. PP-OCRv6 via ONNX Runtime; no Python runtime.
 - [LocalGPT](https://github.com/PromtEngineer/localGPT) - Chat with documents using local models. Inspired by PrivateGPT with more model options.
 - [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) - Private local-first macOS app: chat, RAG, image generation, voice dictation, MCP connectors. Runs on-device. AGPL-3.0.
 - [Onyx](https://github.com/onyx-dot-app/onyx) - Search and chat over internal documents, formerly Danswer. Can use local models. Self-hosted.
