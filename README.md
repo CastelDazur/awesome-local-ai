@@ -194,7 +194,6 @@ Generate, edit, and analyze images and video locally.
 - [Fooocus](https://github.com/lllyasviel/Fooocus) - Simplified image generation. Fewer options, faster results. Good for non-technical users.
 - [Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) - Optimized SD WebUI fork. Better VRAM efficiency and speed.
 - [InvokeAI](https://github.com/invoke-ai/InvokeAI) - Creative engine for Stable Diffusion with professional UI. Node-based workflows.
-- [NanoAvatar](https://github.com/wpydcr/NanoAvatar) - Talking avatars generated on-device on Android or NVIDIA GPUs. Code MIT, lip-sync weights CC BY-NC.
 - [Phosphene AI](https://github.com/mrbizarro/Phosphene) - Local video with sound, images and songs on Apple Silicon via MLX; needs 16 GB+.
 - [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) - Feature-rich Gradio interface for Stable Diffusion. Large extension ecosystem.
 
