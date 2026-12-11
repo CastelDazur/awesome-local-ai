@@ -171,6 +171,7 @@ AI-powered coding without sending your code to the cloud.
 
 Speech recognition and synthesis on your hardware.
 
+- [Audio Visualizer Online (Local Whisper Transcriber)](https://audiovisualizeronline.com/audio-transcriber) - Browser-local Whisper audio transcriber and SRT subtitle generator that runs entirely on your own hardware with zero cloud uploads.
 - [akou](https://github.com/GeiserX/akou) - Call recorder for macOS with on-device transcription and speaker labels. Also an OpenAI-compatible transcription server in Docker.
 - [F5-TTS](https://github.com/SWivid/F5-TTS) - High-quality text-to-speech with voice cloning from 15s reference audio. Diffusion-based.
 - [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) - 4x faster Whisper using CTranslate2. Same quality, less VRAM. Drop-in replacement.
