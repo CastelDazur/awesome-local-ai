@@ -56,6 +56,7 @@ Run LLMs on your machine.
 
 Use inference engines from your code.
 
+- [Bocconcini](https://github.com/MalgTruevero/bocconcini_crunch) - Zero-dependency Python client for local servers; calibrates usable context, refuses silent truncation. Good for poor hardware.
 - [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) - Python bindings for llama.cpp with OpenAI-compatible API server. The most popular way to use llama.cpp from Python.
 - [Ollama JS](https://github.com/ollama/ollama-js) - JavaScript/TypeScript client for Ollama.
 - [Ollama Python](https://github.com/ollama/ollama-python) - Python client for Ollama API. Simple, well-documented.
