@@ -45,6 +45,7 @@ Run LLMs on your machine.
 - [MLC LLM](https://github.com/mlc-ai/mlc-llm) - Universal deployment of LLMs across hardware backends. Compile once, run anywhere (GPU, mobile, browser).
 - [MLX LM](https://github.com/ml-explore/mlx-lm) - Apple Silicon optimized inference. Uses unified memory efficiently. If you have an M-series Mac, start here.
 - [Ollama](https://github.com/ollama/ollama) - Docker-like experience for running local models. One command to download and run. Wraps llama.cpp with a model registry.
+- [PrismMLX](https://github.com/tudor-22/PrismMLX) - High-throughput MLX inference engine for Apple Silicon with lookup and DFlash speculative decoding, exact target verification and an OpenAI-compatible server.
 - [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) - Apple Silicon LLM server built on MLX, with OpenAI- and Anthropic-compatible APIs and a Mac app.
 - [SGLang](https://github.com/sgl-project/sglang) - Structured generation with RadixAttention for fast multi-turn conversations. Good for agentic workloads.
 - [Sonar](https://github.com/dphnAI/sonar) - High-throughput inference engine forked from vLLM, formerly Aphrodite Engine. Multi-user serving with GPTQ, AWQ, EXL2 support.
