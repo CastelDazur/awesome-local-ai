@@ -56,6 +56,7 @@ Run LLMs on your machine.
 
 Use inference engines from your code.
 
+- [jebadiah-decide](https://github.com/getainode/jebadiah/tree/main/clients/python) - Typed Jebadiah decisions and per-option probabilities from local Ollama, llama-server, LM Studio, vLLM or MLX runtimes.
 - [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) - Python bindings for llama.cpp with OpenAI-compatible API server. The most popular way to use llama.cpp from Python.
 - [Ollama JS](https://github.com/ollama/ollama-js) - JavaScript/TypeScript client for Ollama.
 - [Ollama Python](https://github.com/ollama/ollama-python) - Python client for Ollama API. Simple, well-documented.
