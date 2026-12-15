@@ -244,6 +244,7 @@ Figure out what you need and what fits.
 - [GPU Benchmarks for LLM Inference](https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference) - Measured tokens/sec for RTX 3090, 4090, A100, H100 and Apple M1 to M3. Numbers date from 2024, so nothing newer is covered.
 - [llama.cpp Apple Silicon Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/4167) - Same idea for M-series Macs, M1 onward.
 - [llama.cpp CUDA Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/15013) - Community llama-bench results on NVIDIA cards, RTX 50-series included. People post new hardware as they get it.
+- [Local AI Hardware Data](https://github.com/hypescale/local-ai-hardware-data) - Compare GPU memory estimates across context lengths and quantization settings using CC BY 4.0 tables and an offline notebook.
 - [LocalLLaMA Wiki](https://www.reddit.com/r/LocalLLaMA/wiki/) - Community-maintained knowledge base for local AI hardware and software.
 - [RigBase](https://getrigbase.com/) - Measured tokens/sec for local LLMs on home rigs, each result linked to its source. [CC BY 4.0 data](https://github.com/getrigbase/rigbase-data).
 
