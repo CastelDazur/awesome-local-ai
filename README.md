@@ -117,6 +117,7 @@ Coordinate multiple models and tools locally.
 - [Open Interpreter](https://github.com/openinterpreter/openinterpreter) - Natural language interface to your computer. Runs code locally, controls files and apps. Works with local models via LiteLLM.
 - [Orkas](https://github.com/Orkas-AI/Orkas) - Desktop multi-agent workspace that can use local OpenAI-compatible model endpoints.
 - [Outlines](https://github.com/dottxt-ai/outlines) - Structured generation for LLMs. Force outputs to follow JSON schema, regex, or context-free grammars. Works with llama.cpp, vLLM, transformers.
+- [Praxi-Bot](https://github.com/emreocell/Praxi-Bot) - Local-first desktop AI agent platform that works with local models via Ollama or LM Studio.
 - [Semantic Kernel](https://github.com/microsoft/semantic-kernel) - Microsoft SDK for AI agent apps. .NET, Python, Java. Enterprise-focused.
 - [Tree Ring Memory](https://github.com/TerminallyLazy/Tree-Ring-Memory) - Local agent memory lifecycle with SQLite/FTS recall, audit, and forgetting.
 
