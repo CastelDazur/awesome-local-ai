@@ -215,6 +215,7 @@ Interact with documents without data leaving your machine.
 
 Route requests across multiple model backends.
 
+- [ai-panel](https://github.com/ai-dashboad/ai-panel) - Self-hosted AI API gateway and token relay with OpenAI and Anthropic compatibility, key-pool failover, and prepaid billing.
 - [LiteLLM](https://github.com/BerriAI/litellm) - Call 100+ LLM APIs through one interface. Route between local and cloud. Load balancing, fallbacks, cost tracking.
 - [OpenRouter](https://openrouter.ai) - Unified API for many providers. Cloud-based (not local), but useful as fallback when local GPU is busy.
 
