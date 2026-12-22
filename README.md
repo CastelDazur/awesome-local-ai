@@ -180,6 +180,7 @@ Speech recognition and synthesis on your hardware.
 - [Plainsay](https://github.com/conrader/plainsay) - Mac dictation with free Local Whisper or Parakeet, no account. MIT-licensed client; optional paid Cloud transcription uploads audio.
 - [Speaches](https://github.com/speaches-ai/speaches) - OpenAI-compatible speech API server. Drop-in local replacement for OpenAI TTS/STT.
 - [Stenografista](https://github.com/pantafive/stenografista) - Mac call recorder with on-device transcription, speaker labels and summaries from a local LLM. Apple silicon.
+- [whatsapp-voice-to-text](https://github.com/okandredaniel/whatsapp-voice-to-text) - Node.js command that transcribes every voice message in an exported WhatsApp chat with Whisper, on the CPU. Needs Node.js 22; default model is 1 GB.
 - [Whisper](https://github.com/openai/whisper) - OpenAI speech-to-text. Runs locally despite the name. Multiple model sizes from tiny to large-v3.
 - [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift) - On-device speech recognition optimized for Apple Silicon. Swift framework.
 - [WhisperLive](https://github.com/collabora/WhisperLive) - Real-time streaming transcription. Low latency, works with microphone input.
