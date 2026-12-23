@@ -245,6 +245,7 @@ Figure out what you need and what fits.
 
 - [AI Hardware Fit](https://jaeseok614.github.io/ai-hardware-fit/) - Match models to GPUs and compare quantization-aware VRAM needs, speed estimates, and hardware costs for local inference.
 - [Can I Run This Model?](https://huggingface.co/spaces/Vokturz/can-it-run-llm) - VRAM calculator. Enter your GPU, see what fits.
+- [CanIRunLocal](https://canirunlocal.si) - Pick a GPU or Mac, see which open LLMs fit and at what quant, with setup commands. [CC BY 4.0 data](https://github.com/solid2digging/canirunlocal-data).
 - [GPU Benchmarks for LLM Inference](https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference) - Measured tokens/sec for RTX 3090, 4090, A100, H100 and Apple M1 to M3. Numbers date from 2024, so nothing newer is covered.
 - [Kextcache local LLM benchmarks](https://kextcache.com/local-llm-benchmarks/) - Measured llama-bench speed and peak VRAM for 13 models on an 8 GB RX 5700 XT (Vulkan). [CC BY 4.0 data](https://github.com/ayushere/kextcache-llm-benchmarks).
 - [llama.cpp Apple Silicon Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/4167) - Same idea for M-series Macs, M1 onward.
