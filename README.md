@@ -90,6 +90,7 @@ Train and adapt models on your own data locally.
 Build local knowledge systems without sending your data anywhere.
 
 - [ChromaDB](https://github.com/chroma-core/chroma) - Embedded vector database. pip install, start storing embeddings. No server needed.
+- [ClickHouse Loom](https://github.com/ClickHouse/loom) - Self-hosted memory for coding agents, linked to code, with a code index and doc search. Ollama works for LLM jobs.
 - [FAISS](https://github.com/facebookresearch/faiss) - Similarity search library from Meta. Fast, battle-tested. The underlying engine many tools use.
 - [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) - Encrypted local knowledge store with CLI/MCP search, device sync, and scoped, expiring access grants. Developer alpha.
 - [LangChain](https://github.com/langchain-ai/langchain) - Framework for chaining LLM calls with tools, memory, and retrieval. Large ecosystem of integrations.
