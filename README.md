@@ -109,7 +109,6 @@ Coordinate multiple models and tools locally.
 
 - [AG2](https://github.com/ag2ai/ag2) - Community-driven fork of AutoGen. Active development, multi-agent orchestration.
 - [Agent Meeting Room](https://github.com/GhravenLabs/Agent-Meeting-Room) - Flask web app for multi-agent group chat over Ollama-compatible models. Debate mode, SSE streaming, optional Obsidian-backed memory.
-- [AutoGen](https://github.com/microsoft/autogen) - Microsoft multi-agent framework. Note: AG2 is the community fork with active development.
 - [CrewAI](https://github.com/crewaiinc/crewai) - Multi-agent framework with role-based collaboration. Works with local models via Ollama.
 - [Dify](https://github.com/langgenius/dify) - Visual workflow builder for LLM apps. Drag-and-drop RAG, agents, chatbots. Self-hostable with local model support.
 - [DSPy](https://github.com/stanfordnlp/dspy) - Programming framework for LM pipelines. Optimizes prompts and weights automatically. From Stanford NLP.
@@ -167,7 +166,6 @@ AI-powered coding without sending your code to the cloud.
 - [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) - Terminal coding assistant running open-weight models on your machine via a llama.cpp fork. No API key needed. Developer preview, so expect breaking changes.
 - [Continue](https://github.com/continuedev/continue) - VS Code / JetBrains AI pair programmer. Works with Ollama, llama.cpp, any local model.
 - [llm](https://github.com/simonw/llm) - CLI tool for interacting with LLMs. Plugins for local models. From the creator of Datasette.
-- [Tabby](https://github.com/TabbyML/tabby) - Self-hosted code completion and chat. Runs on your GPU. GitHub Copilot alternative.
 - [vixl](https://github.com/vixl-ai/vixl) - Local-first desktop coding agent with your own API keys, Ollama and other OpenAI-compatible hosts, and MCP.
 
 ## Voice & Audio

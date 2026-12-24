@@ -106,7 +106,7 @@ print(response.choices[0].message.content)
 | Which inference engine should I use? | [Choosing an Inference Engine](choosing-inference-engine.md) |
 | Will this model fit on my GPU? | [VRAM Requirements](vram-requirements.md) |
 | Build a RAG pipeline | Check RAG & Knowledge section in [README](../README.md#rag--knowledge) |
-| Code completion in VS Code | Look at [Continue](https://github.com/continuedev/continue) or [Tabby](https://github.com/TabbyML/tabby) |
+| Code completion in VS Code | Look at [Continue](https://github.com/continuedev/continue) |
 | Speech-to-text locally | Start with [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) |
 | Image generation | Try [ComfyUI](https://github.com/Comfy-Org/ComfyUI) or [Fooocus](https://github.com/lllyasviel/Fooocus) |
 
