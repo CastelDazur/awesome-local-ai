@@ -175,6 +175,7 @@ AI-powered coding without sending your code to the cloud.
 Speech recognition and synthesis on your hardware.
 
 - [akou](https://github.com/GeiserX/akou) - Call recorder for macOS with on-device transcription and speaker labels. Also an OpenAI-compatible transcription server in Docker.
+- [Cue by Sophon](https://heycue.io/) - Desktop voice workspace for macOS and Windows with on-device Gemma 4 polishing; free tier plus optional paid cloud plans.
 - [F5-TTS](https://github.com/SWivid/F5-TTS) - High-quality text-to-speech with voice cloning from 15s reference audio. Diffusion-based.
 - [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) - 4x faster Whisper using CTranslate2. Same quality, less VRAM. Drop-in replacement.
 - [Kokoro TTS](https://github.com/hexgrad/kokoro) - Lightweight text-to-speech with natural-sounding voices. 82M parameters, runs on CPU. Apache 2.0 licensed.
@@ -213,6 +214,7 @@ Interact with documents without data leaving your machine.
 - [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) - Private local-first macOS app: chat, RAG, image generation, voice dictation, MCP connectors. Runs on-device. AGPL-3.0.
 - [Onyx](https://github.com/onyx-dot-app/onyx) - Search and chat over internal documents, formerly Danswer. Can use local models. Self-hosted.
 - [PrivateGPT](https://github.com/zylon-ai/private-gpt) - Chat with your documents 100% privately. RAG pipeline built in. No data leaves your machine.
+- [Sophon MCP](https://github.com/Sophon-LLC/sophon-mcp) - Zero-upload CLI, SARIF 2.1.0, and read-only MCP server auditing PDFs locally for fake redactions and hidden metadata. MIT.
 - [ThreadShelf](https://github.com/ChrystianSchutz/ThreadShelf) - Local archive and semantic search for ChatGPT, Claude, Grok and other chat exports, with MCP and llama.cpp continuation.
 
 ## Unified Gateways
