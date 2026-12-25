@@ -173,6 +173,7 @@ AI-powered coding without sending your code to the cloud.
 Speech recognition and synthesis on your hardware.
 
 - [akou](https://github.com/GeiserX/akou) - Call recorder for macOS with on-device transcription and speaker labels. Also an OpenAI-compatible transcription server in Docker.
+- [AudioSmith](https://actnow.dev/audiosmith) - Mac app for text-to-speech and voice cloning with local models. Apple silicon, macOS 15. [AGPL-3.0 source](https://github.com/hehehai/AudioSmith).
 - [F5-TTS](https://github.com/SWivid/F5-TTS) - High-quality text-to-speech with voice cloning from 15s reference audio. Diffusion-based.
 - [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) - 4x faster Whisper using CTranslate2. Same quality, less VRAM. Drop-in replacement.
 - [Kokoro TTS](https://github.com/hexgrad/kokoro) - Lightweight text-to-speech with natural-sounding voices. 82M parameters, runs on CPU. Apache 2.0 licensed.
