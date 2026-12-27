@@ -113,6 +113,7 @@ Coordinate multiple models and tools locally.
 - [Dify](https://github.com/langgenius/dify) - Visual workflow builder for LLM apps. Drag-and-drop RAG, agents, chatbots. Self-hostable with local model support.
 - [DSPy](https://github.com/stanfordnlp/dspy) - Programming framework for LM pipelines. Optimizes prompts and weights automatically. From Stanford NLP.
 - [Instructor](https://github.com/567-labs/instructor) - Reliable structured outputs from any LLM via Pydantic models. Retries on validation failure. Works with local models via Ollama and LiteLLM.
+- [kwant](https://github.com/alexsergivan/kwant) - Self-hosted team of AI agents in one Rust binary with a web UI. Works with Ollama models or cloud accounts.
 - [LangGraph](https://github.com/langchain-ai/langgraph) - Stateful multi-actor orchestration. Build complex agent workflows as graphs.
 - [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) - Programmable guardrails for LLM apps from NVIDIA. Input/output filters, fact-checking, dialogue policies. Wraps any local model.
 - [Open Interpreter](https://github.com/openinterpreter/openinterpreter) - Natural language interface to your computer. Runs code locally, controls files and apps. Works with local models via LiteLLM.
