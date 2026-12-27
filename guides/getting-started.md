@@ -1,125 +1,99 @@
 # Getting Started with Local AI
 
-Run AI models on your own hardware, from install to a working API. No cloud account needed.
+Run an AI model on your own computer, from install to a working API. No cloud account needed.
 
-## Prerequisites
+## Before you start
 
-- A computer with at least 8 GB RAM (16 GB+ recommended)
-- A GPU helps but is not required (CPU inference works, just slower)
-- NVIDIA GPU users: install [CUDA drivers](https://developer.nvidia.com/cuda-downloads)
-- 10-50 GB free disk space depending on models you want to run
+- 8 GB of RAM is the minimum, 16 GB or more is comfortable.
+- A graphics card helps a lot but is not required. Without one, stick to the small models below.
+- NVIDIA users: install a current [driver](https://www.nvidia.com/drivers). You do not need the full CUDA toolkit for Ollama.
+- Keep 10 to 50 GB of disk space free for models.
 
 ## Step 1: Install Ollama
 
-[Ollama](https://github.com/ollama/ollama) is the fastest way to get a local model running.
+[Ollama](https://github.com/ollama/ollama) is the shortest way to a running model.
 
 **Linux / WSL:**
+
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-**macOS:**
-```bash
-brew install ollama
-```
+**macOS and Windows:** download the app from [ollama.com/download](https://ollama.com/download).
 
-**Windows:**
-Download from [ollama.com/download](https://ollama.com/download)
-
-## Step 2: Run Your First Model
+## Step 2: Run your first model
 
 ```bash
-ollama run llama3.3:8b
+ollama run qwen3.5:4b
 ```
 
-This downloads Llama 3.3 8B (~4.7 GB) and starts an interactive chat. Type a message and press Enter.
+This downloads 3.3 GB once and opens a chat. Type a message and press Enter. Type `/bye` to leave.
 
-```
->>> What is the capital of France?
-The capital of France is Paris.
+## Step 3: Pick a model that fits
 
->>> Explain quicksort in simple terms
-...
-```
+The size is the download. The whole file should fit in your graphics memory (VRAM) with about 3 GB to spare. If it does not fit, Ollama puts part of it on the CPU and it gets much slower.
 
-Type `/bye` to exit.
+| Command | Download | Card it suits |
+|---|---|---|
+| `ollama run qwen3.5:2b` | 2.7 GB | 6 GB, or no card |
+| `ollama run qwen3.5:4b` | 3.3 GB | 8 GB |
+| `ollama run qwen3.5:9b` | 6.6 GB | 12 GB |
+| `ollama run gemma4:12b` | 8.0 GB | 12 GB |
+| `ollama run gpt-oss:20b` | 13.8 GB | 16 GB (tight) or 24 GB |
+| `ollama run qwen3.8:27b` | 17.7 GB | 24 GB |
+| `ollama run qwen3-coder:30b` | 18.6 GB | 24 GB |
 
-## Step 3: Try Different Models
+Sizes were read from the Ollama registry on 27 December 2026. For the arithmetic behind the last column, see [VRAM Requirements](vram-requirements.md). All models: [ollama.com/library](https://ollama.com/library).
 
-| Command | Model | Size | Good For |
-|---|---|---|---|
-| `ollama run llama3.3:8b` | Llama 3.3 8B | 4.7 GB | General chat, reasoning |
-| `ollama run mistral` | Mistral 7B | 4.1 GB | Fast, good quality |
-| `ollama run qwen2.5-coder:7b` | Qwen 2.5 Coder 7B | 3.8 GB | Code generation |
-| `ollama run phi4-mini` | Phi-4 Mini | 2.3 GB | Small, surprisingly capable |
-| `ollama run llama3.3:70b` | Llama 3.3 70B | 40 GB | Large, strong quality (needs 48GB+ VRAM) |
-| `ollama run gemma3:12b` | Gemma 3 12B | 5.4 GB | Google model, good at facts |
+## Step 4: Add a chat window
 
-Full model list: [ollama.com/library](https://ollama.com/library)
-
-## Step 4: Add a Chat UI
-
-[Open WebUI](https://github.com/open-webui/open-webui) gives you a ChatGPT-like interface for your local models.
+[Open WebUI](https://github.com/open-webui/open-webui) gives you a chat page in the browser.
 
 ```bash
 docker run -d -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
   -v open-webui:/app/backend/data \
-  --name open-webui \
+  --name open-webui --restart always \
   ghcr.io/open-webui/open-webui:main
 ```
 
-Open http://localhost:3000 in your browser. Create an account (stored locally), select a model, and start chatting.
+Open http://localhost:3000, create an account (it is stored on your machine) and choose a model.
 
-No Docker? Try [Jan](https://www.jan.ai) (desktop app) or [Msty](https://msty.ai) instead.
+No Docker? [Jan](https://github.com/janhq/jan) is an open-source desktop app that does the same job.
 
-## Step 5: Use the API
+## Step 5: Use it from your code
 
-Ollama runs an OpenAI-compatible API at `http://localhost:11434`:
-
-```bash
-curl http://localhost:11434/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "llama3.3:8b",
-    "messages": [{"role": "user", "content": "Hello!"}]
-  }'
-```
-
-Works with any OpenAI SDK by changing the base URL:
+Ollama has an OpenAI-compatible API at `http://localhost:11434/v1`:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(base_url="http://localhost:11434/v1", api_key="unused")
 response = client.chat.completions.create(
-    model="llama3.3:8b",
-    messages=[{"role": "user", "content": "Hello!"}]
+    model="qwen3.5:4b",
+    messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)
 ```
 
-## What to Explore Next
+## If something goes wrong
 
-| Topic | Guide |
+- **It is slow.** Run `ollama ps`. If it shows part of the model on the CPU, choose a smaller model or a shorter context.
+- **Out of memory.** Close other programs that use the graphics card, then try a smaller model.
+- **The card is not used.** On NVIDIA, check that `nvidia-smi` works. If it does not, reinstall the driver.
+- **"File does not exist" when you run a model.** The tag is wrong. Copy it from the model's page on ollama.com.
+
+## Where to go next
+
+| You want to | Look at |
 |---|---|
-| Which inference engine should I use? | [Choosing an Inference Engine](choosing-inference-engine.md) |
-| Will this model fit on my GPU? | [VRAM Requirements](vram-requirements.md) |
-| Build a RAG pipeline | Check RAG & Knowledge section in [README](../README.md#rag--knowledge) |
-| Code completion in VS Code | Look at [Continue](https://github.com/continuedev/continue) |
-| Speech-to-text locally | Start with [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) |
-| Image generation | Try [ComfyUI](https://github.com/Comfy-Org/ComfyUI) or [Fooocus](https://github.com/lllyasviel/Fooocus) |
-
-## Troubleshooting
-
-**Model downloads slowly**: Ollama stores models in `~/.ollama/models`. Make sure you have enough disk space.
-
-**Out of memory (OOM)**: Your model is too large for your GPU. Try a smaller quantization (`ollama run llama3.3:8b-q4_0`) or a smaller model.
-
-**No GPU acceleration**: Run `ollama ps` to check if GPU is being used. For NVIDIA, ensure CUDA drivers are installed (`nvidia-smi` should work).
-
-**Slow generation**: CPU inference is 5-20x slower than GPU. If you only have CPU, stick with 3B-7B models.
+| Choose something other than Ollama | [Choosing an Inference Engine](choosing-inference-engine.md) |
+| Know what fits on your card | [VRAM Requirements](vram-requirements.md) |
+| Chat with your documents | [Privacy-First Tools](../README.md#privacy-first-tools) and [RAG & Knowledge](../README.md#rag--knowledge) |
+| Get code completion in VS Code | [Continue](https://github.com/continuedev/continue) |
+| Turn speech into text | [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) |
+| Generate images | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
 
 ---
 
-*Part of [awesome-local-ai](https://github.com/CastelDazur/awesome-local-ai). Corrections welcome via PR.*
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

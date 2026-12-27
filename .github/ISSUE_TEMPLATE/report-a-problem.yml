@@ -1,0 +1,16 @@
+name: Report a problem
+description: A dead link, an abandoned tool, or a mistake in a guide
+title: "Fix: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which entry or guide?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong? For a guide, please add the command or number that failed.
+    validations:
+      required: true

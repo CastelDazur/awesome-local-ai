@@ -40,3 +40,7 @@ When VRAM is the limit. We had room; if you do not, q4_0 keeps more of it free.
 ## Measure it yourself
 
 Send one long and one short prompt to `llama-server` and read `timings.predicted_per_second` from the `/completion` response. Change nothing else between runs.
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

@@ -23,3 +23,7 @@ The new build and "drafting off" went in together. We did not test them separate
 - **Keep a smoke test that includes a tool call.** Ask for a known command and compare it character by character with the expected one.
 - **Watch for context that grows without new input.** A runaway loop looks like normal work until the window is full. A cap on context per request, or a check that the token counter keeps moving, would have caught it earlier.
 - Check the running build with `llama-server --version`.
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

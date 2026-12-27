@@ -59,3 +59,7 @@ The VRAM the head saves went into a longer context window. With the q4 head, a 1
 - **Check quality with a fixed task set, not by reading a few answers.** Drafting changes the text even when it does not change the score.
 
 Earlier note on the same feature: [MTP speculative decoding in llama.cpp](field-notes-mtp-speculative-decoding.md).
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

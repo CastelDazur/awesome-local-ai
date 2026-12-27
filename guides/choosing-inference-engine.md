@@ -1,107 +1,103 @@
 # Choosing an Inference Engine
 
-The right engine depends mostly on two things: your GPU vendor, and one user versus many.
+The choice depends mostly on two things: your hardware, and whether one person or many will use the model.
 
-## Quick Decision Table
+## Quick decision table
 
-| Your Situation | Best Choice | Why |
+| Your situation | Start with | Why |
 |---|---|---|
-| Just getting started | [Ollama](https://github.com/ollama/ollama) | One command install, model library, works everywhere |
-| Apple Silicon Mac | [MLX LM](https://github.com/ml-explore/mlx-lm) | Native Metal acceleration, best perf per watt on M-series |
-| NVIDIA GPU, single user | [llama.cpp](https://github.com/ggml-org/llama.cpp) | GGUF models, low VRAM usage, huge community |
-| NVIDIA GPU, max speed | [ExLlamaV2](https://github.com/turboderp-org/exllamav2) | Fastest single-user inference for EXL2/GPTQ models |
-| Serving multiple users | [vLLM](https://github.com/vllm-project/vllm) | PagedAttention, continuous batching, production-ready |
-| Multi-turn chat app | [SGLang](https://github.com/sgl-project/sglang) | RadixAttention for KV cache reuse across conversations |
-| Intel GPU (Arc/Flex/Max) | [llama.cpp](https://github.com/ggml-org/llama.cpp) | SYCL and Vulkan backends; Intel archived its own IPEX-LLM in 2026 |
-| Need OpenAI API compat | [LocalAI](https://github.com/mudler/LocalAI) | Drop-in replacement, supports 35+ backends |
-| Distribute to end users | [llamafile](https://github.com/mozilla-ai/llamafile) | Single executable, no dependencies, cross-platform |
-| Embedded / low resources | [Candle](https://github.com/huggingface/candle) | Rust, minimal footprint, no Python dependency |
+| New to this | [Ollama](https://github.com/ollama/ollama) | One command to install, one to run a model |
+| One user, full control | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Runs on nearly any hardware, and can split a model between GPU and RAM |
+| Apple Silicon Mac | [MLX LM](https://github.com/ml-explore/mlx-lm) | Built on Apple's own framework, uses unified memory |
+| One user, model fits fully on the GPU | [ExLlamaV3](https://github.com/turboderp-org/exllamav3) | EXL3 files come in many sizes, so you can fill your VRAM closely |
+| Many users at once | [vLLM](https://github.com/vllm-project/vllm) | Batches requests and shares memory between them |
+| Many requests with the same beginning | [SGLang](https://github.com/sgl-project/sglang) | Reuses the shared part of the prompt from cache |
+| Intel GPU | [llama.cpp](https://github.com/ggml-org/llama.cpp) | SYCL and Vulkan backends. Intel archived its own IPEX-LLM in 2026 |
+| Text, speech and images behind one API | [LocalAI](https://github.com/mudler/LocalAI) | One OpenAI-compatible server over many backends |
+| Send a model to someone as one file | [llamafile](https://github.com/mozilla-ai/llamafile) | A single executable, nothing to install |
 
-## Decision Flowchart
+## Decision flowchart
 
 ```
-Do you have a GPU?
-├── No → Ollama (CPU mode) or llama.cpp (CPU)
-├── NVIDIA
-│   ├── Single user? → ExLlamaV2 or llama.cpp
-│   ├── Multiple users? → vLLM or SGLang
-│   └── Need API server? → LocalAI or vLLM
-├── AMD (ROCm)
-│   ├── Supported? → llama.cpp or vLLM (ROCm build)
-│   └── Not sure? → Ollama (auto-detects)
-├── Intel Arc/Flex/Max
-│   └── llama.cpp (SYCL or Vulkan)
-└── Apple Silicon
-    └── MLX LM or llama.cpp (Metal)
+Will several people use it at the same time?
+├── Yes → vLLM or SGLang
+└── No
+    ├── Mac with Apple Silicon → MLX LM or llama.cpp
+    ├── Model is bigger than your VRAM → llama.cpp
+    ├── NVIDIA or AMD, model fits → llama.cpp or ExLlamaV3
+    └── Not sure → Ollama
 ```
 
-## Model Format Compatibility
+## Which model files each engine takes
 
-| Engine | GGUF | GPTQ | EXL2 | AWQ | FP16 | SafeTensors |
-|---|---|---|---|---|---|---|
-| llama.cpp | Yes | No | No | No | Convert first | No |
-| Ollama | Yes (via llama.cpp) | No | No | No | No | No |
-| vLLM | Yes (since v0.6) | Yes | No | Yes | Yes | Yes |
-| ExLlamaV2 | No | Yes | Yes | No | Yes | Yes |
-| SGLang | No | Yes | No | Yes | Yes | Yes |
-| MLX LM | MLX format | No | No | No | Convert first | Convert first |
-| LocalAI | Yes | Yes (via backends) | No | No | Yes | Yes |
+Look for the right format before you download 20 GB.
 
-**Note:** vLLM added GGUF support in late 2024. For GGUF models with batched serving, vLLM is now a strong option alongside llama.cpp.
+| Engine | Download this |
+|---|---|
+| llama.cpp, Ollama | GGUF |
+| ExLlamaV3 | EXL3 |
+| MLX LM | MLX, for example from [mlx-community](https://huggingface.co/mlx-community) |
+| vLLM | Original Hugging Face weights, or GPTQ, AWQ and compressed-tensors quants |
+| SGLang | Original Hugging Face weights, or quantized checkpoints it supports |
 
-## Performance Comparison (Rough Guidelines)
+vLLM can also load GGUF, but only with a [separate plugin](https://github.com/vllm-project/vllm-gguf-plugin), and its docs call that support highly experimental.
 
-Rough tokens per second for Llama 3 8B on an RTX 4090, from community reports (not measured here):
+## How they use memory
 
-| Engine | Prompt Processing | Generation | Notes |
-|---|---|---|---|
-| ExLlamaV2 (EXL2) | ~8000 t/s | ~140 t/s | Fastest single-user |
-| llama.cpp (Q4_K_M) | ~4000 t/s | ~120 t/s | Most flexible |
-| vLLM (FP16) | ~6000 t/s | ~100 t/s | Better with batching |
-| SGLang | ~6000 t/s | ~110 t/s | Shines in multi-turn |
-| Ollama | ~3500 t/s | ~110 t/s | Convenience overhead |
+- **llama.cpp and Ollama** reserve memory for the model and the context when the model loads. A longer context costs more from the start.
+- **vLLM and SGLang** take most of the free VRAM when they start and use it as a cache for requests. A nearly full card is normal there.
 
-*Numbers vary significantly by model, quantization, context length, and GPU driver version. Run your own benchmarks.*
+## Speed
 
-## Memory Usage Patterns
+We do not publish a speed ranking of engines, because we have not measured them side by side on the same model. Results change with the model, the quantization, the context length and the build.
 
-**llama.cpp / Ollama**: Load model once, VRAM stays constant. Context uses additional memory that scales with length.
+What we did measure on an RTX 5090, all with llama.cpp:
 
-**vLLM**: Uses PagedAttention. Allocates VRAM in blocks as needed. More efficient for multiple concurrent requests. Pre-allocates remaining GPU memory by default.
+- [KV cache q8_0 vs q4_0](field-notes-kv-cache.md): q8_0 was 65% faster at long context.
+- [MTP drafting](field-notes-mtp-head-second-look.md): 66 to 117 tokens/s on a 27B model.
+- [A 125B MoE on one card](field-notes-moe-expert-cache.md): 19 to 58 tokens/s with an expert cache.
 
-**ExLlamaV2**: Pre-allocates based on max context. Very efficient per-token, but fixed memory footprint.
+For results from other people's cards, see [Hardware Guides](../README.md#hardware-guides).
 
-**SGLang**: Similar to vLLM but with RadixAttention cache that reduces redundant computation in multi-turn conversations.
+## Commands to start each one
 
-## Getting Started Commands
+**Ollama**
 
-### Ollama (easiest)
 ```bash
-curl -fsSL https://ollama.com/install.sh | sh
-ollama run llama3.1:8b
+ollama run qwen3.5:4b
 ```
 
-### llama.cpp (most control)
+**llama.cpp** (install options are at [llama.app](https://llama.app))
+
 ```bash
-git clone https://github.com/ggml-org/llama.cpp
-cd llama.cpp
-cmake -B build -DGGML_CUDA=ON
-cmake --build build --config Release -j
-./build/bin/llama-cli -m model.gguf -p "Hello" -n 128
+llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
 ```
 
-### vLLM (for serving)
+**MLX LM**
+
+```bash
+pip install mlx-lm
+mlx_lm.chat
+```
+
+**vLLM**
+
 ```bash
 pip install vllm
-vllm serve meta-llama/Llama-3.1-8B-Instruct
+vllm serve Qwen/Qwen3-0.6B
 ```
 
-### ExLlamaV2 (fastest single-user)
+**ExLlamaV3**, through its official server [TabbyAPI](https://github.com/theroyallab/tabbyAPI)
+
 ```bash
-pip install exllamav2
-python -m exllamav2.server -m ./model-exl2/ -p 8000
+git clone https://github.com/theroyallab/tabbyAPI
+cd tabbyAPI
+./start.sh download turboderp/LFM2.5-8B-A1B-exl3 --revision 4.10bpw
+./start.sh --model-name LFM2.5-8B-A1B-exl3
 ```
+
+These commands follow each project's own documentation as of 27 December 2026. The model names are small examples to test your setup.
 
 ---
 
-*Part of [awesome-local-ai](https://github.com/CastelDazur/awesome-local-ai). Corrections and additions welcome via PR.*
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

@@ -1,0 +1,25 @@
+name: Suggest a tool
+description: Tell us about a local AI tool that is missing
+title: "Add: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the source code
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do, and what have you used it for?
+    validations:
+      required: true
+  - type: dropdown
+    id: own
+    attributes:
+      label: Did you make it?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true

@@ -36,3 +36,19 @@ If a tool doesn't fit existing categories, propose a new one in your PR descript
 - Paid tools without a functional free/open-source tier
 - Archived repos, and projects abandoned with nothing maintained to point to instead
 - Wrappers that don't add meaningful functionality
+
+## Say if it is yours
+
+You are welcome to submit your own project. Please say in the PR that you made it, and mention any paid or cloud part.
+
+## Badge for listed projects
+
+If your project is on the list, you can put this badge in its README:
+
+[![Listed in Awesome Local AI](https://img.shields.io/badge/listed%20in-Awesome%20Local%20AI-2ea44f)](https://github.com/CastelDazur/awesome-local-ai)
+
+```markdown
+[![Listed in Awesome Local AI](https://img.shields.io/badge/listed%20in-Awesome%20Local%20AI-2ea44f)](https://github.com/CastelDazur/awesome-local-ai)
+```
+
+The badge is optional, and so is starring the list. Neither affects whether a project is accepted. It means the project met the rules above when it was added. It is not a security review or an endorsement.

@@ -1,127 +1,93 @@
 # VRAM Requirements for Local AI Models
 
-The math for estimating VRAM, per-GPU limits, and what to do when a model is too big.
+How to tell whether a model fits on your graphics card, and what to do when it does not.
 
-## The Formula
+## The short answer
 
 ```
-VRAM (GB) ≈ Parameters (B) × Bytes per Parameter + Context Overhead
+VRAM needed ≈ size of the model file + context + about 1 GB
 ```
 
-| Quantization | Bytes per Param | Example: 7B Model | Example: 70B Model |
+The model file is the number to trust. Look at its size on Hugging Face or Ollama before you download. For most cards, leave about 3 GB free on top of the file.
+
+## File size by quantization
+
+Quantization stores the model with fewer bits. Smaller files need less memory and lose some quality.
+
+| Format | Bits per weight | 8B model | 70B model |
 |---|---|---|---|
-| FP32 | 4.0 | 28 GB | 280 GB |
-| FP16 / BF16 | 2.0 | 14 GB | 140 GB |
-| Q8_0 (8-bit) | 1.0 | 7 GB | 70 GB |
-| Q6_K | 0.75 | 5.3 GB | 53 GB |
-| Q5_K_M | 0.63 | 4.4 GB | 44 GB |
-| **Q4_K_M** | **0.50** | **3.5 GB** | **35 GB** |
-| Q3_K_M | 0.38 | 2.7 GB | 27 GB |
-| Q2_K | 0.25 | 1.8 GB | 18 GB |
-| IQ4_XS | 0.47 | 3.3 GB | 33 GB |
-| IQ3_M | 0.34 | 2.4 GB | 24 GB |
-| IQ2_M | 0.22 | 1.5 GB | 15 GB |
-| EXL2 4.0bpw | 0.50 | 3.5 GB | 35 GB |
-| GPTQ 4-bit | 0.50 | 3.5 GB | 35 GB |
-| AWQ 4-bit | 0.50 | 3.5 GB | 35 GB |
+| F16 | 16.0 | 16.1 GB | 141.1 GB |
+| Q8_0 | 8.5 | 8.5 GB | 75.0 GB |
+| Q6_K | 6.6 | 6.6 GB | 57.9 GB |
+| Q5_K_M | 5.7 | 5.7 GB | 49.9 GB |
+| **Q4_K_M** | **4.9** | **4.9 GB** | **42.5 GB** |
+| IQ4_XS | 4.5 | 4.4 GB | 37.9 GB |
+| Q3_K_M | 4.0 | 4.0 GB | 34.3 GB |
+| IQ3_M | 3.8 | 3.8 GB | 31.9 GB |
+| Q2_K | 3.2 | 3.2 GB | 26.4 GB |
 
-**Q4_K_M** is the community sweet spot: minimal quality loss, major VRAM savings.
+Bits per weight are from the [llama.cpp quantize docs](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md). File sizes are real GGUF files of Llama 3.1 8B and Llama 3.3 70B. "Q4" is closer to 5 bits than to 4, which is why the simple "parameters divided by two" rule comes out too low.
 
-**IQ quants** (importance matrix quantization) are newer llama.cpp formats that squeeze more quality from fewer bits. IQ4_XS approaches Q4_K_M quality at slightly less VRAM.
+Q4_K_M is a common starting point. If you have room, go up to Q5 or Q6 before you go up in context.
 
-## What Fits on Your GPU
+## Context needs memory too
 
-Add ~1-2 GB overhead for KV cache and system usage on top of model size.
+The model keeps notes about everything it has read (the KV cache). Longer context, more memory:
 
-| GPU | VRAM | Max Model (Q4_K_M) | Max Model (FP16) | Good For |
-|---|---|---|---|---|
-| RTX 4060 | 8 GB | 7B-13B | 3B | Personal chat, code assist |
-| RTX 4060 Ti 16GB | 16 GB | 13B-20B | 7B | Solid all-rounder |
-| RTX 4070 Ti Super | 16 GB | 13B-20B | 7B | Same VRAM, faster compute |
-| RTX 4080 | 16 GB | 13B-20B | 7B | Faster throughput |
-| RTX 4090 | 24 GB | 30B-34B | 13B | Prosumer sweet spot |
-| RTX 5090 | 32 GB | 32B-34B | 14B | Fits Mixtral 8x7B; 70B needs CPU offload |
-| 2x RTX 4090 | 48 GB | 70B comfortable | 20B-34B | Enthusiast multi-GPU |
-| A100 40GB | 40 GB | 70B (Q4) | 20B | Datacenter standard |
-| A100 80GB | 80 GB | 70B (FP16) | 34B | Production serving |
-| H100 80GB | 80 GB | 70B (FP16) | 34B | Fastest inference |
-| H200 141GB | 141 GB | 120B+ (FP16) | 70B | Next-gen datacenter |
-| Apple M2 Ultra | 192 GB (unified) | 120B+ | 70B+ | Unified memory advantage |
-| Apple M4 Max | 128 GB (unified) | 70B+ | 34B+ | Desktop Mac option |
-
-## Popular Models: Quick VRAM Check
-
-| Model | Parameters | Q4_K_M Size | FP16 Size | Min GPU |
-|---|---|---|---|---|
-| Phi-3 Mini 3.8B | 3.8B | ~2.5 GB | ~7.6 GB | 4 GB (Q4) |
-| Llama 3.1 8B | 8B | ~5 GB | ~16 GB | 8 GB (Q4) |
-| Mistral 7B v0.3 | 7.2B | ~4.5 GB | ~14.5 GB | 8 GB (Q4) |
-| Gemma 2 9B | 9.2B | ~5.5 GB | ~18.5 GB | 8 GB (Q4) |
-| Qwen 2.5 14B | 14B | ~8.5 GB | ~28 GB | 12 GB (Q4) |
-| Qwen 2.5 Coder 32B | 32B | ~19 GB | ~64 GB | 24 GB (Q4) |
-| Mistral Small 24B | 24B | ~14 GB | ~48 GB | 16 GB (Q4) |
-| Llama 3.3 70B | 70B | ~40 GB | ~140 GB | 48 GB (Q4) |
-| Llama 3.1 70B | 70B | ~40 GB | ~140 GB | 48 GB (Q4) |
-| Qwen 2.5 72B | 72B | ~41 GB | ~144 GB | 48 GB (Q4) |
-| Mixtral 8x7B | 46.7B (active: 12.9B) | ~26 GB | ~93 GB | 32 GB (Q4) |
-| DeepSeek R1 | 671B (37B active) | ~21 GB active | ~1.3 TB total | Special: MoE |
-| DeepSeek V3 | 671B (37B active) | ~21 GB active | ~1.3 TB total | Special: MoE |
-| Command R+ 104B | 104B | ~59 GB | ~208 GB | 2x A100 80GB |
-
-**Notes on MoE models** (Mixtral, DeepSeek): These use Mixture of Experts architecture. Total parameter count is high, but only a fraction activates per token. You need VRAM for all parameters (they must be loaded), but compute is proportional to active parameters only. DeepSeek R1/V3 require ~350 GB VRAM minimum for all layers on GPU, or can offload to CPU RAM with significant speed penalty.
-
-**Distilled variants**: DeepSeek R1 also has distilled versions (1.5B, 7B, 8B, 14B, 32B, 70B) based on Llama/Qwen that run like standard dense models. These are much more practical for local use.
-
-## Context Length and VRAM
-
-Context window (the amount of text the model can process at once) consumes additional VRAM via the KV cache:
-
-| Context Length | Extra VRAM (7B model) | Extra VRAM (70B model) |
+| Context | 8B model | 70B model |
 |---|---|---|
-| 2K tokens | ~0.1 GB | ~0.5 GB |
-| 4K tokens | ~0.2 GB | ~1 GB |
-| 8K tokens | ~0.5 GB | ~2 GB |
-| 16K tokens | ~1 GB | ~4 GB |
-| 32K tokens | ~2 GB | ~8 GB |
-| 128K tokens | ~8 GB | ~32 GB |
+| 8K tokens | 1.1 GB | 2.7 GB |
+| 32K tokens | 4.3 GB | 10.7 GB |
+| 128K tokens | 17.2 GB | 42.9 GB |
 
-Rule of thumb: if you need long context (32K+), budget extra 20-30% VRAM.
+These are calculated for Llama 3.1 8B and 3.3 70B with the default 16-bit cache. An 8-bit cache (`--cache-type-k q8_0 --cache-type-v q8_0` in llama.cpp) needs about half. We [measured q8_0 against q4_0](field-notes-kv-cache.md), and q8_0 was the better choice.
 
-KV cache size depends on model architecture (number of KV heads, head dimension). Models with Grouped Query Attention (GQA) like Llama 3 use less KV cache than older Multi-Head Attention models.
+Newer models can need much less. Some, such as Qwen3.5 and later, use full attention only in part of their layers.
 
-## Tips for Fitting Larger Models
+## What fits on your card
 
-1. **Quantize lower**: Q3_K_M instead of Q4_K_M saves ~25% VRAM with noticeable but often acceptable quality loss
-2. **Try IQ quants**: IQ4_XS and IQ3_M can squeeze more quality from fewer bits than standard K-quants
-3. **Reduce context**: 4K context instead of 8K cuts KV cache in half
-4. **Offload layers to CPU**: llama.cpp `-ngl` flag lets you split between GPU and CPU RAM (slower but works)
-5. **Use Flash Attention**: Reduces memory for long contexts. Enabled by default in vLLM, ExLlamaV2, and recent llama.cpp
-6. **Enable KV cache quantization**: llama.cpp supports Q8_0 and Q4_0 KV cache (`--cache-type-k q8_0`) reducing context memory by 2-4x
-7. **Close other GPU apps**: Browsers, video players, and display rendering all consume VRAM
-8. **CPU offloading for MoE**: For models like DeepSeek V3, offload expert layers to CPU while keeping attention on GPU
+Models at the default Ollama size, with a context of about 8K:
 
-## Multi-GPU Configurations
-
-| Setup | Total VRAM | Use Case |
+| VRAM | Comfortable | Tight |
 |---|---|---|
-| 2x RTX 3090 | 48 GB | Budget 70B inference |
-| 2x RTX 4090 | 48 GB | Fast 70B inference |
-| 4x RTX 4090 | 96 GB | 70B FP16 or 120B+ Q4 |
-| 2x A100 80GB | 160 GB | Production 70B+ serving |
-| 8x H100 80GB | 640 GB | Full DeepSeek V3/R1, large-scale serving |
+| 8 GB | qwen3.5:4b (3.3 GB) | llama3.1:8b (4.9 GB) |
+| 12 GB | qwen3.5:9b (6.6 GB), gemma4:12b (8.0 GB) | |
+| 16 GB | gemma4:12b with longer context | gpt-oss:20b (13.8 GB) |
+| 24 GB | qwen3.8:27b (17.7 GB), qwen3-coder:30b (18.6 GB) | gemma4:31b (20.4 GB) |
+| 32 GB | the 24 GB models with long context, qwen3.6:35b (22.6 GB) | |
+| 48 GB | the 32 GB models at higher quality | llama3.3:70b (42.5 GB) |
+| 96 GB | gpt-oss:120b (65.4 GB), qwen3.5:122b (81.4 GB) | |
 
-**Tensor parallelism** (vLLM, TGI) splits layers across GPUs for lower latency. Requires NVLink or high-bandwidth interconnect for best results.
+This is arithmetic from the file sizes, not a test on every card. File sizes were read from the Ollama registry on 27 December 2026. What we have run ourselves is a 27B model at Q5_K_M on a 32 GB card: 22.6 GB in use with a 96K context and an 8-bit cache.
 
-**Pipeline parallelism** (llama.cpp) loads different layers on different GPUs. Works over PCIe but adds latency per layer boundary.
+**Macs** share one memory between the system and the GPU, and macOS keeps part of it for itself. Do not plan to fill all of it with a model.
 
-## Useful Tools
+**Two cards** add up only if the engine splits the model between them. Two 24 GB cards can hold a 40 GB model in llama.cpp or vLLM, but no single part of it can be larger than one card.
 
-- [Can I Run This Model?](https://huggingface.co/spaces/Vokturz/can-it-run-llm) - Web calculator for VRAM estimation
-- [gpu-memory-guard](https://github.com/CastelDazur/gpu-memory-guard) - CLI tool to check VRAM before loading
-- `nvidia-smi` - Check current VRAM usage: `watch -n 1 nvidia-smi`
-- `ollama ps` - See loaded models and their VRAM usage
-- [LM Studio](https://lmstudio.ai) - Shows estimated VRAM in the model browser before download
+## Mixture of Experts (MoE) models
+
+A model described as "125B, 6B active" uses only 6B parameters per token, so it can be fast. All 125B still have to be stored somewhere.
+
+The useful trick is to keep the experts in system RAM and only the rest on the GPU. We ran [a 125B MoE on one 32 GB card](field-notes-moe-expert-cache.md) that way at up to 69 tokens/s. It needed about 80 GB of system RAM.
+
+## When it does not fit
+
+1. Shorten the context. This is free and often enough.
+2. Use an 8-bit KV cache.
+3. Take the next smaller file, for example Q4_K_M instead of Q5_K_M.
+4. Close the browser and other programs that use the GPU.
+5. Choose a smaller model. A 9B that fits is usually more useful than a 27B that half fits.
+6. Put some layers on the CPU (`-ngl` in llama.cpp). It works, but it is much slower.
+
+## Check before you load
+
+- `nvidia-smi` shows how much memory is free right now.
+- `ollama ps` shows loaded models and whether part of one is on the CPU.
+- [gpu-memory-guard](https://github.com/CastelDazur/gpu-memory-guard) checks free VRAM from a script before a model loads.
+- [Hardware Guides](../README.md#hardware-guides) lists calculators and measured results.
+
+A check can still be wrong. [When a VRAM check says "fits"](field-notes-vram-check-lies.md) describes two cases that caught us.
 
 ---
 
-*Part of [awesome-local-ai](https://github.com/CastelDazur/awesome-local-ai). Data current as of April 2026. Corrections welcome via PR.*
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

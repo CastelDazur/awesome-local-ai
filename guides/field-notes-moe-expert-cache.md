@@ -89,3 +89,7 @@ Check the license before commercial use: the [Qwen Community License 1.0](https:
 - **Count RAM, not only VRAM.** That is where most of this model lives.
 
 Related: [MTP drafting, second look](field-notes-mtp-head-second-look.md) and [VRAM requirements](vram-requirements.md).
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

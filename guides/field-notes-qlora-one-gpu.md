@@ -39,3 +39,7 @@ Also read `progress.jsonl`, not the training log: the log misreports where you a
 ## Related
 
 [gpu-memory-guard](https://github.com/CastelDazur/gpu-memory-guard) does the free-VRAM check as a command-line tool.
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

@@ -35,3 +35,7 @@ Our workstation has one NVIDIA card, so the numbers above are an example, not a 
 - **Flags describe intent, `nvidia-smi` describes reality.** After any "CPU-only" change, confirm the process is not on the GPU.
 - **Test the first real request, not only the load.** The vision model loaded fine and failed on its first image.
 - **Do not start a GPU-capable process on a full card,** even one you believe is CPU-only.
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*

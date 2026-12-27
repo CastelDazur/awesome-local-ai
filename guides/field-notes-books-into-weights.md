@@ -33,3 +33,7 @@ Retention is 81% against a target of 95%. On the book A trap set the model still
 1. Write the exam before the training data, and keep it frozen.
 2. When you replay your own model's answers, check and replay all of them, not a sample.
 3. Give the model examples where the right answer is "the source does not say this".
+
+---
+
+*Part of [Awesome Local AI](https://github.com/CastelDazur/awesome-local-ai), a list of tools for running AI on your own hardware. Corrections are welcome as an issue or PR.*
