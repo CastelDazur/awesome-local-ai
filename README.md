@@ -4,7 +4,7 @@
 
 If you run models on your own GPU instead of calling an API, this list is for you. The tools run on your own hardware. Where one also has a cloud option or a paid tier, its entry says so.
 
-New to local AI? Start with [Getting Started](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/getting-started.md), then check [what fits on your graphics card](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/vram-requirements.md). The [field notes](#field-notes) are our own measurements on one RTX 5090, including what did not work.
+New to local AI? Start with [Getting Started](guides/getting-started.md), then check [what fits on your graphics card](guides/vram-requirements.md). The Field Notes section holds our own measurements on one RTX 5090, including what did not work.
 
 ## Contents
 
