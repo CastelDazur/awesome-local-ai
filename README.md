@@ -113,6 +113,7 @@ Coordinate multiple models and tools locally.
 
 - [AG2](https://github.com/ag2ai/ag2) - Community-driven fork of AutoGen. Active development, multi-agent orchestration.
 - [Agent Meeting Room](https://github.com/GhravenLabs/Agent-Meeting-Room) - Flask web app for multi-agent group chat over Ollama-compatible models. Debate mode, SSE streaming, optional Obsidian-backed memory.
+- [aiFetchly](https://github.com/robertzengcn/aiFetchly) - Local-first desktop AI agent for business automation, documents, communication, scheduled workflows, plugins and MCP. Freemium, paid tiers.
 - [CrewAI](https://github.com/crewaiinc/crewai) - Multi-agent framework with role-based collaboration. Works with local models via Ollama.
 - [Dify](https://github.com/langgenius/dify) - Visual workflow builder for LLM apps. Drag-and-drop RAG, agents, chatbots. Self-hostable with local model support.
 - [DSPy](https://github.com/stanfordnlp/dspy) - Programming framework for LM pipelines. Optimizes prompts and weights automatically. From Stanford NLP.
