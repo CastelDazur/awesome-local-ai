@@ -184,6 +184,7 @@ Speech recognition and synthesis on your hardware.
 - [Kokoro TTS](https://github.com/hexgrad/kokoro) - Lightweight text-to-speech with natural-sounding voices. 82M parameters, runs on CPU. Apache 2.0 licensed.
 - [Live Translator](https://github.com/umutcetinkaya/live-translator) - Mac app: live translated subtitles for system audio, TranslateGemma on MLX. Some languages use Apple's online speech recognition.
 - [Mouthtype](https://github.com/CodesWhat/mouthtype) - Mac dictation with on-device recognition and cleanup, no account. Needs Apple Silicon and macOS 26.
+- [Nola Translator](https://github.com/CerealAxis/Nola-Translator) - Windows app for live bilingual captions with downloadable speech and translation models or optional cloud APIs.
 - [Overheard](https://github.com/anonbeat1/overheard) - Mac call recorder with on-device transcription to Markdown and speaker labels. Apple Silicon, macOS 15. Optional cloud transcription uploads audio.
 - [Piper](https://github.com/OHF-Voice/piper1-gpl) - Fast local text-to-speech. Runs on a Raspberry Pi. Many voice models available.
 - [Plainsay](https://github.com/conrader/plainsay) - Mac dictation with free Local Whisper or Parakeet, no account. MIT-licensed client; optional paid Cloud transcription uploads audio.
