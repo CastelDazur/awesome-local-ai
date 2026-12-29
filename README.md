@@ -193,7 +193,7 @@ Speech recognition and synthesis on your hardware.
 - [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift) - On-device speech recognition optimized for Apple Silicon. Swift framework.
 - [WhisperLive](https://github.com/collabora/WhisperLive) - Real-time streaming transcription. Low latency, works with microphone input.
 - [WhisperX](https://github.com/m-bain/whisperX) - Whisper with word-level timestamps and speaker diarization. Good for transcription workflows.
-- [Voltip with TinyASR](https://github.com/sma-abyar/voltip) - Independent Voltip fork with a native TinyASR engine for offline, on-CPU desktop dictation. Persian/English model ready; models for dozens of other languages by import. Windows, Linux and macOS.
+- [Voltip with TinyASR](https://github.com/sma-abyar/voltip) - Dictate offline on CPU with a live preview. Import a TinyASR model for your language.
 
 ## Image & Video
 
