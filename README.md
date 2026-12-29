@@ -132,6 +132,7 @@ Coordinate multiple models and tools locally.
 
 Download, convert, and organize your local model collection.
 
+- [Backbone](https://github.com/mandarwagh9/backbone) - Picks text, vision and image models that fit your hardware, shows the memory math, runs them. Free for noncommercial use; commercial needs a license.
 - [GGML](https://github.com/ggml-org/ggml) - Tensor library behind llama.cpp. Low-level but fast. Powers the GGUF ecosystem.
 - [Hugging Face Hub](https://github.com/huggingface/huggingface_hub) - Download models from Hugging Face. CLI and Python API. Where most open models are hosted.
 - [Ollama Model Library](https://ollama.com/library) - Pre-quantized models ready to pull with one command. Easiest way to get started.
