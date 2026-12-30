@@ -258,6 +258,7 @@ Figure out what you need and what fits.
 - [llm-vram-offload](https://github.com/ACL-Cloud/llm-vram-offload) - Plans the GPU, RAM and disk split for models bigger than your VRAM, with llama.cpp and Ollama settings. Speeds are estimates.
 - [Local AI Hardware Data](https://github.com/hypescale/local-ai-hardware-data) - CC BY 4.0 tables and an offline notebook with estimated memory needs by model, quantization and context length. Estimates, not measurements.
 - [LocalLLaMA Wiki](https://www.reddit.com/r/LocalLLaMA/wiki/) - Community-maintained knowledge base for local AI hardware and software.
+- [M4 Mac mini context benchmark](https://anonark.com/blog/best-mini-pcs-running-local-ai-models-2026#m4-context-speed) - Measures how cached context affects Qwen3 0.6B generation speed on a 16 GB M4 Mac mini.
 - [RigBase](https://getrigbase.com/) - Measured tokens/sec for local LLMs on home rigs, each result linked to its source. [CC BY 4.0 data](https://github.com/getrigbase/rigbase-data).
 
 ---
