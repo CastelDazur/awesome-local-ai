@@ -170,6 +170,7 @@ AI-powered coding without sending your code to the cloud.
 - [Aider](https://github.com/Aider-AI/aider) - AI pair programming in your terminal. Edit files, run tests, commit. Works with local models via Ollama/LiteLLM.
 - [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) - Terminal coding assistant running open-weight models on your machine via a llama.cpp fork. No API key needed. Developer preview, so expect breaking changes.
 - [Continue](https://github.com/continuedev/continue) - VS Code / JetBrains AI pair programmer. Works with Ollama, llama.cpp, any local model.
+- [goolux](https://github.com/Xnett-Dev/goolux) - Local-first Linux coding harness with terminal, desktop and paired-browser clients, reviewable edits and optional cloud providers.
 - [llm](https://github.com/simonw/llm) - CLI tool for interacting with LLMs. Plugins for local models. From the creator of Datasette.
 - [vixl](https://github.com/vixl-ai/vixl) - Local-first desktop coding agent with your own API keys, Ollama and other OpenAI-compatible hosts, and MCP.
 
