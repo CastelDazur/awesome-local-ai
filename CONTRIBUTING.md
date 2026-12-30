@@ -13,6 +13,7 @@ Thanks for helping. Here's how.
 
 - Tool must run locally (on user's hardware, not cloud-only)
 - Must still work. Archived repos get dropped, and so does anything abandoned with no working successor. A stable tool that has not needed a commit in a year is fine
+- Public for at least two months, with a release people can install. Hardware data and calculators can be newer if their numbers can be checked
 - One line per tool, keep descriptions under 20 words
 - No marketing speak. What does it DO, not how "revolutionary" it is
 - If you've used the tool, add a practical note ("Good for X", "Needs Y GB VRAM")
