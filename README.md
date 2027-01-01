@@ -190,6 +190,7 @@ Speech recognition and synthesis on your hardware.
 - [Plainsay](https://github.com/conrader/plainsay) - Mac dictation with free Local Whisper or Parakeet, no account. MIT-licensed client; optional paid Cloud transcription uploads audio.
 - [Speaches](https://github.com/speaches-ai/speaches) - OpenAI-compatible speech API server. Drop-in local replacement for OpenAI TTS/STT.
 - [Stenografista](https://github.com/pantafive/stenografista) - Mac call recorder with on-device transcription, speaker labels and summaries from a local LLM. Apple silicon.
+- [TinyASR Voice Typer](https://github.com/ahmadszayan/tinyasr-voice-typer) - 100% offline, CPU-only floating voice-typing studio for Windows, macOS, and Linux across 74 languages using Telegram's Apache-2.0 TinyASR.
 - [Whisper](https://github.com/openai/whisper) - OpenAI speech-to-text. Runs locally despite the name. Multiple model sizes from tiny to large-v3.
 - [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift) - On-device speech recognition optimized for Apple Silicon. Swift framework.
 - [WhisperLive](https://github.com/collabora/WhisperLive) - Real-time streaming transcription. Low latency, works with microphone input.
