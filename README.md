@@ -258,6 +258,7 @@ Figure out what you need and what fits.
 - [llm-vram-offload](https://github.com/ACL-Cloud/llm-vram-offload) - Plans the GPU, RAM and disk split for models bigger than your VRAM, with llama.cpp and Ollama settings. Speeds are estimates.
 - [Local AI Hardware Data](https://github.com/hypescale/local-ai-hardware-data) - CC BY 4.0 tables and an offline notebook with estimated memory needs by model, quantization and context length. Estimates, not measurements.
 - [LocalLLaMA Wiki](https://www.reddit.com/r/LocalLLaMA/wiki/) - Community-maintained knowledge base for local AI hardware and software.
+- [Open Models Data](https://github.com/openmodelsnow/open-models-data) - CC BY 4.0 tables: memory needs, licenses and sources for 67 open models and 61 GPUs. Estimates are marked.
 - [RigBase](https://getrigbase.com/) - Measured tokens/sec for local LLMs on home rigs, each result linked to its source. [CC BY 4.0 data](https://github.com/getrigbase/rigbase-data).
 
 ---
